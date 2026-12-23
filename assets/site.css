@@ -48,7 +48,7 @@ main section{padding:clamp(4rem,9vw,8rem) var(--pad)}
 .case ul{margin-top:1rem;color:var(--soft)}
 .links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1.4rem;font-weight:650;color:var(--anil)}
 .ex{border-radius:6px;overflow:hidden}
-.ex.factory{border:1px solid var(--line)}
+.ex.factory,.ex.ciclatambo{border:1px solid var(--line)}
 .ex.rikuy{background:#000}.ex.rikuy img{width:100%}
 .ex.iris{background:#d9e6dd;padding:clamp(1.25rem,4vw,3rem) 1.25rem 0;max-height:none}
 .ex.iris img{width:min(420px,100%);margin:auto;border-radius:10px 10px 0 0}
@@ -98,3 +98,4 @@ footer p{margin-top:1.25rem;max-width:46ch;font-size:1.1rem}
  .rows li,.more li,.exp ol li{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.ex.ciclatambo img{width:100%}
