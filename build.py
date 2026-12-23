@@ -19,6 +19,8 @@ T = {
   cases=[
    dict(id='factory', t='A factory cell you can operate from the browser', p='For the Smart Factory Challenge at HRFEST 2026, two raw materials had to be sorted by color, machined into lids and bases, and counted. I wrote the PLC program, the control panel and the digital twin you saw at the top.',
      r='Design, PLC logic, simulator and interface.', f=['28 sensors', 'CODESYS, Factory I/O, Three.js'], l=[('Open the control panel', '{r}demos/smart-factory/?view=3d'), ('Source code', GH+'/Concurso_PLC')]),
+   dict(id='ciclatambo', t='Proof that a field was not burned', p='Rice farmers in Peru’s Tambo Valley burn their straw because removing it costs money. CiclaTambo collects it for free, turns it into biochar and growing substrate, and tracks every batch through ten stages, from the plot to a public seal with a QR code.',
+     r='Founder of Anovum; platform and solution architecture, in a team of five.', f=['1st place, Innovathon Mollendo 2026', 'Separate access for farmers, collectors, plant, nurseries, city hall and auditors', 'Working prototype with synthetic data'], l=[('Follow a batch in the live demo', 'https://ciclatambo.vercel.app/demo')]),
    dict(id='rimay', t='Voice control for a mine with no internet', p='Operators on explosives trucks have their hands full. RIMAY lets them give orders by voice, offline, and hands each order to the machine’s controller, which always has the final say. We tested four versions with six speakers and 236 orders each.',
      r='Team lead and developer.', f=['2nd place, Innova Sur 2026', '308 ms average response'], l=[]),
    dict(id='pain', t='Pain assessment for acute appendicitis in the emergency ward', p='An Android app for a doctoral study in nursing. Nurses record pain from 0 to 10, the app reminds them to reassess, and doctors get an alert when a patient gets worse. It works offline, with separate access for nurses, doctors and the head of service.',
@@ -29,7 +31,7 @@ T = {
      r='Co-creator and developer, with Daniel Marrón.', f=['Tested by three teachers and a school principal', 'TypeScript, React, Three.js'], l=[('Source code', GH+'/rikuy-lab')]),
   ],
   chart=('Correct orders out of 236', ['Open vocabulary (baseline)', 'Second version', 'Third version', 'Full system']), wrong='Wrong actions fell from 50 to 2.',
-  alt=dict(factory='Control panel with a 3D view of the factory cell', pain='Three screens of the app: patient list, pain scale and dashboard', iris='Chat where IRIS handles a disputed charge', rikuy='Hologram of the digestive system in four mirrored views'),
+  alt=dict(ciclatambo='CiclaTambo demo showing the ten stages of a batch of rice straw', factory='Control panel with a 3D view of the factory cell', pain='Three screens of the app: patient list, pain scale and dashboard', iris='Chat where IRIS handles a disputed charge', rikuy='Hologram of the digestive system in four mirrored views'),
   vent='Companies and products I’ve started',
   ventures=[('WARPIN', 'Social app for university students, live across Peru on the App Store and Google Play.', 'Co-founder and developer'),
    ('GEOSENTRY', 'Ground monitoring for mines at US$36 to 68 per node, against US$1,500 or more for commercial equipment. Winner of the Mec-Hackathon at PERUMEC 2026.', 'Co-founder and technical lead'),
@@ -70,6 +72,8 @@ T['es'] = dict(
   cases=[
    dict(id='factory', t='Una celda de fábrica que se opera desde el navegador', p='Para el Smart Factory Challenge de HRFEST 2026 había que separar dos materias primas por color, convertirlas en tapas y bases, y contarlas. Hice el programa del PLC, el tablero de control y el gemelo digital que viste arriba.',
      r='Diseño, lógica del PLC, simulador e interfaz.', f=['28 sensores', 'CODESYS, Factory I/O, Three.js'], l=[('Abrir el tablero de control', '{r}demos/smart-factory/?view=3d'), ('Código fuente', GH+'/Concurso_PLC')]),
+   dict(id='ciclatambo', t='La prueba de que una parcela no se quemó', p='En el Valle de Tambo la pajilla de arroz se quema porque retirarla cuesta. CiclaTambo la recoge gratis, la convierte en biochar y sustrato, y sigue cada lote por diez etapas, desde la parcela hasta un sello público con código QR.',
+     r='Fundador de Anovum; plataforma y arquitectura de la solución, en un equipo de cinco.', f=['1.er puesto, Innovathon Mollendo 2026', 'Accesos distintos para agricultor, recolector, planta, vivero, municipio y auditor', 'Prototipo funcional con datos sintéticos'], l=[('Seguir un lote en la demo en vivo', 'https://ciclatambo.vercel.app/demo')]),
    dict(id='rimay', t='Control por voz para una mina sin internet', p='Quien opera un camión de explosivos tiene las manos ocupadas. RIMAY le permite dar órdenes por voz, sin conexión, y las entrega al controlador de la máquina, que siempre tiene la última palabra. Probamos cuatro versiones con seis hablantes y 236 órdenes cada una.',
      r='Líder de equipo y desarrollador.', f=['2.º puesto, Innova Sur 2026', '308 ms de respuesta promedio'], l=[]),
    dict(id='pain', t='Valoración del dolor en apendicitis aguda, en Emergencia', p='App Android para un estudio doctoral en enfermería. El personal registra el dolor de 0 a 10, la app recuerda cuándo reevaluar y el médico recibe una alerta si el paciente empeora. Funciona sin conexión, con accesos distintos para enfermería, médicos y jefatura.',
@@ -80,7 +84,7 @@ T['es'] = dict(
      r='Cocreador y desarrollador, con Daniel Marrón.', f=['Probado por tres docentes y el director de un colegio', 'TypeScript, React, Three.js'], l=[('Código fuente', GH+'/rikuy-lab')]),
   ],
   chart=('Órdenes correctas de 236', ['Vocabulario abierto (base)', 'Segunda versión', 'Tercera versión', 'Sistema completo']), wrong='Las acciones equivocadas bajaron de 50 a 2.',
-  alt=dict(factory='Tablero de control con la vista 3D de la celda', pain='Tres pantallas de la app: lista de pacientes, escala de dolor y tablero', iris='Chat donde IRIS atiende un cargo no reconocido', rikuy='Holograma del sistema digestivo en cuatro vistas reflejadas'),
+  alt=dict(ciclatambo='Demo de CiclaTambo con las diez etapas de un lote de pajilla', factory='Tablero de control con la vista 3D de la celda', pain='Tres pantallas de la app: lista de pacientes, escala de dolor y tablero', iris='Chat donde IRIS atiende un cargo no reconocido', rikuy='Holograma del sistema digestivo en cuatro vistas reflejadas'),
   vent='Empresas y productos que empecé',
   ventures=[('WARPIN', 'App social para universitarios, activa en todo el Perú en App Store y Google Play.', 'Cofundador y desarrollador'),
    ('GEOSENTRY', 'Monitoreo del terreno en minas a US$36 a 68 por nodo, frente a US$1,500 o más de los equipos comerciales. Ganador de la Mec-Hackathon de PERUMEC 2026.', 'Cofundador y líder técnico'),
@@ -118,7 +122,7 @@ def exhibit(c, t, r):
     if c['id'] == 'pain':
         ims = ''.join(f'<img src="{r}img/pain-{i}.webp" width="540" height="1080" alt="{a if i == 1 else ""}" loading="lazy">' for i in (1, 2, 3))
         return f'<div class="ex phones">{ims}</div>'
-    w, h = {'factory': (1600, 1081), 'iris': (1040, 1400), 'rikuy': (1360, 850)}[c['id']]
+    w, h = {'factory': (1600, 1081), 'ciclatambo': (1249, 839), 'iris': (1040, 1400), 'rikuy': (1360, 850)}[c['id']]
     return f'<div class="ex {c["id"]}"><img src="{r}img/{c["id"]}.webp" width="{w}" height="{h}" alt="{a}" loading="lazy"></div>'
 
 def links(ls, r):
