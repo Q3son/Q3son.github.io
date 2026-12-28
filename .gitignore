@@ -1,0 +1,8 @@
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+node_modules/
+dist/
+.astro/
+assets-src/
+*.blend
+*.blend1
