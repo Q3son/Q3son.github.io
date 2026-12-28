@@ -22,21 +22,26 @@ export const specialities: Record<Lang, { title: string; lines: { name: string; 
   },
 };
 
-export const about: Record<Lang, { title: string; paragraphs: string[]; photoAlt: string }> = {
+// The words are the author's own; each link goes to the project that shows it, one link per destination.
+export const about: Record<Lang, { title: string; paragraphs: string[]; studies: string; photoAlt: string }> = {
   en: {
-    title: 'About me',
+    title: 'I like ideas you can touch.',
     paragraphs: [
-      'I’m a full-stack developer in Arequipa, Peru. I study Systems Engineering at UNSA and Electronics and Industrial Automation at Tecsup.',
-      'I have worked as a full-stack developer at Lambda Agencia de Contenidos and as a researcher at CiTeSoft, UNSA. I build web apps, AI agents and industrial systems, and I take freelance and remote work.',
+      'I bring software and hardware together so that what I imagine ends up in the hands of the people who need it. I usually start with the bare minimum: a US$36 <a href="#geosentry">sensor</a> where commercial equipment costs US$1,500, an <a href="#pain">app</a> that works with no signal, rice <a href="#ciclatambo">straw</a> that was going to be burned.',
+      'I rarely do my best work alone. I’ve led student teams who discovered, by building, skills they didn’t know they had. I enjoy that moment as much as seeing the project work.',
+      'I want technology to arrive first where it usually arrives last: a small <a href="#rimay">mine</a>, a <a href="#rikuy">school</a> without a lab, an emergency ward.',
     ],
+    studies: 'Systems Engineering at UNSA. Electronics and Industrial Automation at TECSUP. Arequipa, Peru.',
     photoAlt: 'Edson Subia giving a talk',
   },
   es: {
-    title: 'Sobre mí',
+    title: 'Me gustan las ideas que se pueden tocar.',
     paragraphs: [
-      'Soy desarrollador full stack en Arequipa, Perú. Estudio Ingeniería de Sistemas en la UNSA y Electrónica y Automatización Industrial en Tecsup.',
-      'He trabajado como desarrollador full stack en Lambda Agencia de Contenidos y como investigador en CiTeSoft, UNSA. Hago aplicaciones web, agentes de IA y sistemas industriales, y tomo trabajos freelance y remotos.',
+      'Uno software y hardware para que lo que imagino termine en manos de quien lo necesita. Casi siempre empiezo con lo mínimo: un <a href="#geosentry">sensor</a> de US$36 donde los equipos comerciales cuestan US$1,500, una <a href="#pain">app</a> que funciona sin señal, <a href="#ciclatambo">pajilla</a> de arroz que se iba a quemar.',
+      'Lo mejor casi nunca lo hago solo. He liderado equipos de estudiantes que descubrieron, construyendo, habilidades que no sabían que tenían. Ver ese momento me gusta tanto como ver funcionar el proyecto.',
+      'Quiero que la tecnología llegue primero adonde casi siempre llega al final: una <a href="#rimay">mina</a> pequeña, un <a href="#rikuy">colegio</a> sin laboratorio, una sala de emergencia.',
     ],
+    studies: 'Ingeniería de Sistemas en la UNSA. Electrónica y Automatización Industrial en TECSUP. Arequipa, Perú.',
     photoAlt: 'Edson Subia dando una charla',
   },
 };
