@@ -27,15 +27,15 @@ const [wide, wideSoft, tall, tallS] = await Promise.all([
   <div class="media">
     <div class="layer">
       <picture>
-        <source media="(max-aspect-ratio: 1/1)" srcset={tall.srcSet.attribute} sizes="100vw" />
-        <img src={wide.src} srcset={wide.srcSet.attribute} sizes="100vw" width="1920" height="1080" alt={t.coverAlt} fetchpriority="high" />
+        <source media="(max-aspect-ratio: 1/1)" srcset={tall.srcSet.attribute} sizes="max(100vw, 47vh)" />
+        <img src={wide.src} srcset={wide.srcSet.attribute} sizes="max(100vw, 178vh, 996px)" width="1920" height="1080" alt={t.coverAlt} fetchpriority="high" />
       </picture>
       {loop('cover-real') && <video data-src={loop('cover-real')} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>}
     </div>
     <div class="layer soft">
       <picture>
-        <source media="(max-aspect-ratio: 1/1)" srcset={tallS.srcSet.attribute} sizes="100vw" />
-        <img src={wideSoft.src} srcset={wideSoft.srcSet.attribute} sizes="100vw" width="1920" height="1080" alt={t.softAlt} />
+        <source media="(max-aspect-ratio: 1/1)" srcset={tallS.srcSet.attribute} sizes="max(100vw, 47vh)" />
+        <img src={wideSoft.src} srcset={wideSoft.srcSet.attribute} sizes="max(100vw, 178vh, 996px)" width="1920" height="1080" alt={t.softAlt} />
       </picture>
       {loop('cover-soft') && <video data-src={loop('cover-soft')} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>}
     </div>
