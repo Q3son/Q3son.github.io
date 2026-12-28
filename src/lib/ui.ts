@@ -2,9 +2,13 @@
 export const ui = {
   en: {
     work: 'Work', about: 'About', contact: 'Contact', other: 'ES', otherName: 'Español', nav: 'Main', github: 'GitHub', linkedin: 'LinkedIn',
+    real: 'Real', software: 'Software', compare: 'Compare the real cell with its software view', pause: 'Pause', play: 'Play',
+    coverAlt: 'A sorting cell with conveyors, a robot arm and a machining centre', softAlt: 'The same cell as the controller sees it',
   },
   es: {
     work: 'Proyectos', about: 'Sobre mí', contact: 'Contacto', other: 'EN', otherName: 'English', nav: 'Principal', github: 'GitHub', linkedin: 'LinkedIn',
+    real: 'Real', software: 'Software', compare: 'Compara la celda real con su vista de software', pause: 'Pausar', play: 'Reproducir',
+    coverAlt: 'Celda de clasificación con fajas, un brazo robótico y un centro de mecanizado', softAlt: 'La misma celda como la ve el controlador',
   },
 } as const;
 export type Lang = keyof typeof ui;
