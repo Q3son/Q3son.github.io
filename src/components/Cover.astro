@@ -18,9 +18,9 @@ const l = live[lang];
 // Never ask the browser for a loop that has not been rendered.
 const loop = (name: string) => (existsSync(`public/media/${name}.webm`) ? `/media/${name}` : undefined);
 const pic = async (src: ImageMetadata, widths: number[]) =>
-  getImage({ src, widths, format: 'avif', quality: 60, width: widths.at(-1) });
+  getImage({ src, widths, format: 'avif', quality: 80, width: widths.includes(1920) ? 1920 : widths.at(-1) });
 const [wide, wideSoft, tall, tallS] = await Promise.all([
-  pic(real, [960, 1440, 1920]), pic(soft, [960, 1440, 1920]), pic(tallReal, [480, 780, 1170]), pic(tallSoft, [480, 780, 1170]),
+  pic(real, [1280, 1920, 2560]), pic(soft, [1280, 1920, 2560]), pic(tallReal, [480, 780, 1170]), pic(tallSoft, [480, 780, 1170]),
 ]);
 ---
 <section class="cover" aria-labelledby="h1">

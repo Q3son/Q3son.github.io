@@ -4,9 +4,9 @@
 import { existsSync } from 'node:fs';
 import { getImage } from 'astro:assets';
 
-const stills = import.meta.glob<{ default: ImageMetadata }>('../assets/journey/*.png', { eager: true });
+const stills = import.meta.glob<{ default: ImageMetadata }>('../assets/journey/*.{png,webp}', { eager: true });
 const images = await Promise.all(Object.keys(stills).sort().map((k) =>
-  getImage({ src: stills[k].default, widths: [1280, 1920], format: 'avif', quality: 62, width: 1920 })));
+  getImage({ src: stills[k].default, widths: [1280, 1920, 2560], format: 'avif', quality: 80, width: 1920 })));
 const clips = images.slice(1).map((_, i) => (existsSync(`public/media/journey-${i + 1}.webm`) ? `/media/journey-${i + 1}` : ''));
 ---
 <div class="scene" aria-hidden="true">

@@ -8,7 +8,7 @@ import { GH, LI, MAIL } from '../lib/const';
 interface Props { lang: Lang; d: CollectionEntry<'site'>['data'] }
 const { lang, d } = Astro.props;
 const t = ui[lang];
-const still = await getImage({ src: closing, widths: [720, 1280, 1920], format: 'avif', quality: 70, width: 1920 });
+const still = await getImage({ src: closing, widths: [720, 1280, 1920, 2560], format: 'avif', quality: 80, width: 1920 });
 ---
 <footer id="contact" class="closing">
   <div class="art">

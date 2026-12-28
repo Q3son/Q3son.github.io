@@ -20,7 +20,7 @@ const cases = Object.fromEntries(d.cases.map((c) => [c.id, c]));
 <nav class="index" id="work" aria-label={t.index}>
   <ul>
     {featured[lang].map((s) => (
-      <li><a href={`#${s.anchor}`}><Image src={images[s.key]} alt="" width={240} height={135} format="avif" /><span>{s.name}</span></a></li>
+      <li><a href={`#${s.anchor}`}><Image src={images[s.key]} alt="" width={240} height={135} format="avif" quality={80} /><span>{s.name}</span></a></li>
     ))}
   </ul>
   <p>{proof[lang]}</p>
@@ -33,7 +33,7 @@ const cases = Object.fromEntries(d.cases.map((c) => [c.id, c]));
   return (
     <section class="stop" id={s.anchor} aria-labelledby={`${s.anchor}-h`} style={`--pos:${s.pos}`}>
       <div class="art">
-        <Picture src={images[s.key]} alt={s.alt} formats={['avif']} fallbackFormat="webp" widths={[640, 960, 1440, 1920].filter((w) => w <= images[s.key].width)} sizes="(max-aspect-ratio: 1/1) 180vw, 100vw" loading="lazy" />
+        <Picture src={images[s.key]} alt={s.alt} formats={['avif']} fallbackFormat="webp" quality={80} widths={[640, 960, 1280, 1920, 2560].filter((w) => w <= images[s.key].width)} sizes="(max-width: 699px) 100vw, (max-aspect-ratio: 1/1) 180vw, 100vw" loading="lazy" />
       </div>
       <p class="sr">{s.alt}</p>
       <div class="say">
