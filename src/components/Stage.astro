@@ -23,7 +23,7 @@ const clips = images.slice(1).map((_, i) => (existsSync(`public/media/journey-${
   img, video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; opacity: 0; }
   img.on, video.on { opacity: 1; }
   .view::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 12 70 / .9) 0 22%, rgb(0 12 70 / .55) 36%, transparent 47%); }
-  :global(.journey[data-at='1']) .view::after { background: linear-gradient(90deg, rgb(0 12 70 / .9) 0 20%, rgb(0 12 70 / .62) 34%, transparent 45%); }
+  :global(.journey[data-at='1']) .view::after { background: linear-gradient(90deg, rgb(0 12 70 / .95) 0 26%, rgb(0 12 70 / .83) calc(var(--pad) + min(40vw, 27rem)), transparent calc(var(--pad) + min(40vw, 27rem) + 13%)); }
 </style>
 
 <script>
@@ -60,12 +60,15 @@ const clips = images.slice(1).map((_, i) => (existsSync(`public/media/journey-${
   const go = (next: number) => {
     if (next === at) return;
     // Only an unhurried step forward is worth watching; anything else goes straight to its picture.
-    const step = next === at + 1 && !playing && performance.now() - changed > 600;
+    const step = next === at + 1 && performance.now() - changed > 600;
+    const from = at;
     at = next; changed = performance.now();
     journey.dataset.at = String(at);
     near(at);
     const video = clips.get(at);
     if (!step || !video || video.readyState < 3) return rest(at);
+    // a stretch still running gives way to its end picture, which is where the next one starts
+    rest(from);
     playing = video;
     video.currentTime = 0;
     video.addEventListener('playing', () => { if (playing === video) video.classList.add('on'); }, { once: true });
