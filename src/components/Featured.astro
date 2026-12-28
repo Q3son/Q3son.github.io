@@ -1,6 +1,7 @@
 ---
 import { Picture, Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import Stage from './Stage.astro';
 import { featured, proof } from '../content/featured';
 import { ui, type Lang } from '../lib/ui';
 import factory from '../assets/stops/factory.png';
@@ -25,6 +26,8 @@ const cases = Object.fromEntries(d.cases.map((c) => [c.id, c]));
   <p>{proof[lang]}</p>
 </nav>
 
+<div class="journey" data-at="0">
+<Stage />
 {featured[lang].map((s) => {
   const c = cases[s.key];
   return (
@@ -32,6 +35,7 @@ const cases = Object.fromEntries(d.cases.map((c) => [c.id, c]));
       <div class="art">
         <Picture src={images[s.key]} alt={s.alt} formats={['avif']} fallbackFormat="webp" widths={[640, 960, 1440, 1920].filter((w) => w <= images[s.key].width)} sizes="(max-aspect-ratio: 1/1) 180vw, 100vw" loading="lazy" />
       </div>
+      <p class="sr">{s.alt}</p>
       <div class="say">
         <p class="name">{s.name}</p>
         <h2 id={`${s.anchor}-h`}>{s.big}</h2>
@@ -50,6 +54,7 @@ const cases = Object.fromEntries(d.cases.map((c) => [c.id, c]));
     </section>
   );
 })}
+</div>
 
 <style>
   .index { background: var(--deep); padding: 22px var(--pad) 26px; }
@@ -77,6 +82,19 @@ const cases = Object.fromEntries(d.cases.map((c) => [c.id, c]));
   details[open] summary::before { content: '−'; }
   details p, details ul { margin-top: 8px; font-size: .95rem; }
   details ul { padding-left: 1.1em; }
+  .journey { position: relative; background: var(--night); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); display: none; }
+  .journey:global(.live) .stop { background: none; min-height: 100svh; }
+  .journey:global(.live) .art { display: none; }
+  .journey:global(.live) .sr { display: block; }
+  .say { padding-block: calc(var(--bar) + 12px) 16px; }
+  @media (max-height: 820px) and (min-width: 900px) {
+    h2 { font-size: clamp(1.7rem, 2.8vw, 2.6rem); margin: 4px 0 10px; }
+    .who { margin-top: 8px; }
+    .datum { margin-top: 12px; }
+    .datum b { font-size: clamp(2.4rem, 4.2vw, 3.8rem); }
+    .links { margin-top: 8px; }
+  }
   @media (max-aspect-ratio: 1/1), (max-width: 899px) {
     .index ul { grid-template-columns: repeat(3, 1fr); }
     .stop { display: block; }

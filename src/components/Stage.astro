@@ -1,0 +1,106 @@
+---
+// The journey as one take: a fixed stage behind the five projects. Each arrival plays the stretch from the previous
+// stop and rests on a sharp still; a jump or a way back shows the right still at once.
+import { existsSync } from 'node:fs';
+import { getImage } from 'astro:assets';
+
+const stills = import.meta.glob<{ default: ImageMetadata }>('../assets/journey/*.png', { eager: true });
+const images = await Promise.all(Object.keys(stills).sort().map((k) =>
+  getImage({ src: stills[k].default, widths: [1280, 1920], format: 'avif', quality: 62, width: 1920 })));
+const clips = images.slice(1).map((_, i) => (existsSync(`public/media/journey-${i + 1}.webm`) ? `/media/journey-${i + 1}` : ''));
+---
+<div class="scene" aria-hidden="true">
+  <div class="view">
+    {images.map((img, i) => <img data-src={img.src} data-srcset={img.srcSet.attribute} sizes="100vw" alt="" data-still={i} />)}
+    {clips.map((src, i) => src && <video data-src={src} data-clip={i + 1} muted playsinline preload="none" tabindex="-1" />)}
+  </div>
+</div>
+
+<style>
+  .scene { display: none; }
+  :global(.journey.live) .scene { display: block; position: absolute; inset: 0; }
+  .view { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  img, video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; opacity: 0; }
+  img.on, video.on { opacity: 1; }
+  .view::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 12 70 / .9) 0 22%, rgb(0 12 70 / .55) 36%, transparent 47%); }
+  :global(.journey[data-at='1']) .view::after { background: linear-gradient(90deg, rgb(0 12 70 / .9) 0 20%, rgb(0 12 70 / .62) 34%, transparent 45%); }
+</style>
+
+<script>
+  const journey = document.querySelector<HTMLElement>('.journey')!;
+  const stills = [...journey.querySelectorAll<HTMLImageElement>('img[data-still]')];
+  const clips = new Map([...journey.querySelectorAll<HTMLVideoElement>('video[data-clip]')].map((v) => [Number(v.dataset.clip), v]));
+  const stops = [...journey.querySelectorAll<HTMLElement>('.stop')];
+  const wide = matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4) and (prefers-reduced-motion: no-preference)');
+  const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+
+  let at = 0, playing: HTMLVideoElement | null = null, changed = 0;
+
+  const fetchStill = (i: number) => {
+    const img = stills[i];
+    if (img && !img.src) { img.srcset = img.dataset.srcset!; img.src = img.dataset.src!; }
+  };
+  const fetchClip = (i: number) => {
+    const v = clips.get(i);
+    if (!v || v.childElementCount) return;
+    for (const [ext, type] of [['webm', 'video/webm'], ['mp4', 'video/mp4']]) {
+      const s = document.createElement('source');
+      s.src = `${v.dataset.src}.${ext}`; s.type = type; v.append(s);
+    }
+    v.preload = 'auto'; v.load();
+  };
+  const near = (i: number) => { fetchStill(i - 1); fetchStill(i); fetchStill(i + 1); fetchClip(i); fetchClip(i + 1); };
+
+  const rest = (i: number) => {
+    stills.forEach((s, k) => s.classList.toggle('on', k === i));
+    clips.forEach((v) => { v.classList.remove('on'); v.pause(); });
+    playing = null;
+  };
+
+  const go = (next: number) => {
+    if (next === at) return;
+    // Only an unhurried step forward is worth watching; anything else goes straight to its picture.
+    const step = next === at + 1 && !playing && performance.now() - changed > 600;
+    at = next; changed = performance.now();
+    journey.dataset.at = String(at);
+    near(at);
+    const video = clips.get(at);
+    if (!step || !video || video.readyState < 3) return rest(at);
+    playing = video;
+    video.currentTime = 0;
+    video.addEventListener('playing', () => { if (playing === video) video.classList.add('on'); }, { once: true });
+    video.onended = () => {
+      if (playing !== video) return;
+      // the still goes under the last frame first, so nothing blinks
+      const still = stills[next];
+      still.decode().catch(() => {}).then(() => { if (playing === video) rest(next); });
+    };
+    video.play().catch(() => rest(next));
+  };
+
+  const centre = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) go(stops.indexOf(e.target as HTMLElement) + 1);
+  }, { rootMargin: '-50% 0px -50% 0px' });
+
+  const arriving = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting || !journey.classList.contains('live')) return;
+    near(at);
+    fetchStill(at);
+  }, { rootMargin: '100% 0px' });
+
+  const setMode = () => {
+    const live = wide.matches && !saving;
+    journey.classList.toggle('live', live);
+    centre.disconnect(); arriving.disconnect();
+    if (!live) return;
+    stops.forEach((s) => centre.observe(s));
+    arriving.observe(journey);
+    // coming back up to the top of the journey shows its opening frame again
+    stills.forEach((s, k) => s.classList.toggle('on', k === at));
+  };
+  wide.addEventListener('change', setMode);
+  setMode();
+  addEventListener('scroll', () => {
+    if (journey.classList.contains('live') && at > 0 && journey.getBoundingClientRect().top > innerHeight * .5) { at = 0; journey.dataset.at = '0'; rest(0); }
+  }, { passive: true });
+</script>
