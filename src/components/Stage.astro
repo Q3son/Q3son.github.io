@@ -86,7 +86,7 @@ const clips = images.slice(1).map((_, i) => (existsSync(`public/media/journey-${
     if (!e.isIntersecting || !journey.classList.contains('live')) return;
     near(at);
     fetchStill(at);
-  }, { rootMargin: '100% 0px' });
+  }, { rootMargin: '25% 0px' });
 
   const setMode = () => {
     const live = wide.matches && !saving;
