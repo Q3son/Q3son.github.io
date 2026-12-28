@@ -58,7 +58,7 @@ const cases = Object.fromEntries(d.cases.map((c) => [c.id, c]));
   .index a :global(img) { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; object-position: 80% 50%; border-radius: 6px; margin-bottom: 6px; }
   .index a:hover span { text-decoration: underline; }
   .index p { margin-top: 16px; color: var(--paper-soft); font-size: .95rem; max-width: 90ch; }
-  .stop { position: relative; min-height: max(100svh, 620px); display: flex; align-items: center; overflow: hidden; background: var(--night); }
+  .stop { scroll-margin-top: calc(-1 * var(--bar)); position: relative; min-height: max(100svh, 620px); display: flex; align-items: center; overflow: hidden; background: var(--night); }
   .art, .art :global(picture), .art :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
   .art :global(img) { object-fit: cover; object-position: right center; }
   .art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 12 70 / .92) 0 24%, rgb(0 12 70 / .6) 36%, transparent 47%); }
