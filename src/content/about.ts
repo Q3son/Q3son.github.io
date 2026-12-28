@@ -27,7 +27,7 @@ export const about: Record<Lang, { title: string; paragraphs: string[]; photoAlt
     title: 'About me',
     paragraphs: [
       'I’m a full-stack developer in Arequipa, Peru. I study Systems Engineering at UNSA and Electronics and Industrial Automation at Tecsup.',
-      'I join software with machines because a machine gives a straight answer: the part gets sorted or it doesn’t, the app keeps working without signal or it doesn’t. I want to build things that hold up there.',
+      'I have worked as a full-stack developer at Lambda Agencia de Contenidos and as a researcher at CiTeSoft, UNSA. I build web apps, AI agents and industrial systems, and I take freelance and remote work.',
     ],
     photoAlt: 'Edson Subia giving a talk',
   },
@@ -35,7 +35,7 @@ export const about: Record<Lang, { title: string; paragraphs: string[]; photoAlt
     title: 'Sobre mí',
     paragraphs: [
       'Soy desarrollador full stack en Arequipa, Perú. Estudio Ingeniería de Sistemas en la UNSA y Electrónica y Automatización Industrial en Tecsup.',
-      'Junto el software con las máquinas porque una máquina responde sin rodeos: la pieza se clasifica o no, la app sigue funcionando sin señal o no. Quiero hacer cosas que aguanten ahí.',
+      'He trabajado como desarrollador full stack en Lambda Agencia de Contenidos y como investigador en CiTeSoft, UNSA. Hago aplicaciones web, agentes de IA y sistemas industriales, y tomo trabajos freelance y remotos.',
     ],
     photoAlt: 'Edson Subia dando una charla',
   },
