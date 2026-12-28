@@ -70,6 +70,8 @@ const cases = Object.fromEntries(d.cases.map((c) => [c.id, c]));
   #factory .art::after { background: linear-gradient(90deg, rgb(0 12 70 / .95) 0 26%, rgb(0 12 70 / .83) calc(var(--pad) + min(40vw, 27rem)), transparent calc(var(--pad) + min(40vw, 27rem) + 13%)); }
   #factory .say { max-width: calc(44ch + var(--pad)); }
   #factory .say p { max-width: 44ch; }
+  /* on squarer screens the panel starts further left */
+  @media (min-width: 900px) and (max-aspect-ratio: 3/2) { #factory .say { max-width: calc(32ch + var(--pad)); } #factory .say p { max-width: 32ch; } }
   .say { position: relative; width: min(35rem, 40vw); margin-left: var(--pad); padding: calc(var(--bar) + 16px) 0 32px; }
   .name { font-weight: 700; color: var(--yellow); }
   h2 { font-size: clamp(1.9rem, 3.4vw, 3.6rem); margin: 8px 0 16px; }
