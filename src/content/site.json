@@ -1,0 +1,570 @@
+[
+ {
+  "id": "en",
+  "title": "Edson Subia, full-stack and IoT developer",
+  "desc": "Edson Subia builds web apps, AI agents and industrial systems from Arequipa, Peru. Available for freelance and remote work.",
+  "h1": "Software that runs real things.",
+  "sub": "I’m Edson Subia, a full-stack and IoT developer in Arequipa, Peru. I build web apps, AI agents and industrial systems, and I take freelance and remote work.",
+  "mail": "Email me",
+  "getcv": "Download CV",
+  "cv": "Edson_Subia_CV_EN.pdf",
+  "skip": "Skip to content",
+  "role": "My part",
+  "cases": [
+   {
+    "id": "factory",
+    "title": "A factory cell you can operate from the browser",
+    "text": "For the Smart Factory Challenge at HRFEST 2026, two raw materials had to be sorted by color, machined into lids and bases, and counted. I wrote the PLC program, the control panel and the digital twin you saw at the top.",
+    "role": "Design, PLC logic, simulator and interface.",
+    "facts": [
+     "28 sensors",
+     "CODESYS, Factory I/O, Three.js"
+    ],
+    "links": [
+     {
+      "label": "Open the control panel",
+      "url": "/demos/smart-factory/?view=3d"
+     },
+     {
+      "label": "Source code",
+      "url": "https://github.com/Q3son/Concurso_PLC"
+     }
+    ]
+   },
+   {
+    "id": "ciclatambo",
+    "title": "Proof that a field was not burned",
+    "text": "Rice farmers in Peru’s Tambo Valley burn their straw because removing it costs money. CiclaTambo collects it for free, turns it into biochar and growing substrate, and tracks every batch through ten stages, from the plot to a public seal with a QR code.",
+    "role": "Founder of Anovum; platform and solution architecture, in a team of five.",
+    "facts": [
+     "1st place, Innovathon Mollendo 2026",
+     "Separate access for farmers, collectors, plant, nurseries, city hall and auditors",
+     "Working prototype with synthetic data"
+    ],
+    "links": [
+     {
+      "label": "Follow a batch in the live demo",
+      "url": "https://ciclatambo.vercel.app/demo"
+     }
+    ]
+   },
+   {
+    "id": "rimay",
+    "title": "Voice control for a mine with no internet",
+    "text": "Operators on explosives trucks have their hands full. RIMAY lets them give orders by voice, offline, and hands each order to the machine’s controller, which always has the final say. We tested four versions with six speakers and 236 orders each.",
+    "role": "Team lead and developer.",
+    "facts": [
+     "2nd place, Innova Sur 2026",
+     "308 ms average response"
+    ],
+    "links": []
+   },
+   {
+    "id": "pain",
+    "title": "Pain assessment for acute appendicitis in the emergency ward",
+    "text": "An Android app for a doctoral study in nursing. Nurses record pain from 0 to 10, the app reminds them to reassess, and doctors get an alert when a patient gets worse. It works offline, with separate access for nurses, doctors and the head of service.",
+    "role": "Sole developer.",
+    "facts": [
+     "191 automated tests",
+     "React Native, TypeScript, SQLite",
+     "Working prototype in testing, simulated patients shown"
+    ],
+    "links": []
+   },
+   {
+    "id": "iris",
+    "title": "An AI agent a bank could audit",
+    "text": "IRIS handles disputed card charges in Spanish and Portuguese. The model only interprets language. Written rules decide everything about money, identity and permissions, so every decision can be traced.",
+    "role": "Deployment, model provider integration and pitch, in a team of three.",
+    "facts": [
+     "26 of 26 cases solved in simulated evaluation",
+     "Python, FastAPI, scikit-learn"
+    ],
+    "links": [
+     {
+      "label": "Try the live demo (takes a minute to wake)",
+      "url": "https://iris-bot-ta1u.onrender.com"
+     },
+     {
+      "label": "Source code",
+      "url": "https://github.com/yughiyami/factored-hackathon-2026-eris"
+     }
+    ]
+   },
+   {
+    "id": "rikuy",
+    "title": "A science lab for schools that don’t have one",
+    "text": "A phone under an acrylic pyramid projects 3D models that float in the air. Students talk to a tutor that changes the scene and answers with questions, while the teacher sees what each group understands.",
+    "role": "Co-creator and developer, with Daniel Marrón.",
+    "facts": [
+     "Tested by three teachers and a school principal",
+     "TypeScript, React, Three.js"
+    ],
+    "links": [
+     {
+      "label": "Source code",
+      "url": "https://github.com/Q3son/rikuy-lab"
+     }
+    ]
+   }
+  ],
+  "chart": {
+   "title": "Correct orders out of 236",
+   "rows": [
+    {
+     "name": "Open vocabulary (baseline)",
+     "value": 131
+    },
+    {
+     "name": "Second version",
+     "value": 176
+    },
+    {
+     "name": "Third version",
+     "value": 192
+    },
+    {
+     "name": "Full system",
+     "value": 223
+    }
+   ],
+   "note": "Wrong actions fell from 50 to 2."
+  },
+  "alt": {
+   "ciclatambo": "CiclaTambo demo showing the ten stages of a batch of rice straw",
+   "factory": "Control panel with a 3D view of the factory cell",
+   "pain": "Three screens of the app: patient list, pain scale and dashboard",
+   "iris": "Chat where IRIS handles a disputed charge",
+   "rikuy": "Hologram of the digestive system in four mirrored views"
+  },
+  "venturesTitle": "Companies and products I’ve started",
+  "ventures": [
+   {
+    "name": "WARPIN",
+    "text": "Social app for university students, live across Peru on the App Store and Google Play.",
+    "role": "Co-founder and developer"
+   },
+   {
+    "name": "GEOSENTRY",
+    "text": "Ground monitoring for mines at US$36 to 68 per node, against US$1,500 or more for commercial equipment. Winner of the Mec-Hackathon at PERUMEC 2026.",
+    "role": "Co-founder and technical lead"
+   },
+   {
+    "name": "Anovum",
+    "text": "Turns farm waste into biochar and energy materials, with a traceability platform. First place at Innovathon Mollendo 2026 and Wichariy 2026.",
+    "role": "Founder"
+   },
+   {
+    "name": "Auroboros",
+    "text": "Low-cost phone for rural areas, built on ESP32 and LoRaWAN.",
+    "role": "Co-founder"
+   }
+  ],
+  "moreTitle": "More projects",
+  "projects": [
+   {
+    "name": "Minivan fleet control",
+    "text": "Payments, expenses and maintenance by license plate, for a transport company.",
+    "stack": "Next.js, Supabase",
+    "url": "https://github.com/Q3son/minivanes-control",
+    "label": "Code"
+   },
+   {
+    "name": "AppOptica",
+    "text": "Measures the distance between pupils with a phone camera, for an optician. Fitting height is in development.",
+    "stack": "Kotlin, MediaPipe",
+    "url": "",
+    "label": ""
+   },
+   {
+    "name": "TicketStorm",
+    "text": "Shows step by step how threads compete for the same tickets.",
+    "stack": "C++17",
+    "url": "/demos/ticketstorm/",
+    "label": "Live demo"
+   },
+   {
+    "name": "BatVision",
+    "text": "Vest that warns people with visual impairments about obstacles through vibration.",
+    "stack": "C++, Raspberry Pi",
+    "url": "https://github.com/Q3son/BatVision",
+    "label": "Code"
+   },
+   {
+    "name": "Structural design assistant",
+    "text": "AI agent and calculation engine for designing concrete walls, made with civil engineers.",
+    "stack": "Python, ETABS",
+    "url": "",
+    "label": ""
+   },
+   {
+    "name": "NEXO+",
+    "text": "Export platform for textile workshops. Second place at Hackatón IDEA 2026.",
+    "stack": "Web",
+    "url": "",
+    "label": ""
+   },
+   {
+    "name": "Hall of Masks",
+    "text": "Narrative game made in 48 hours at Global Game Jam 2026.",
+    "stack": "Godot",
+    "url": "https://globalgamejam.org/games/2026/hall-masks-3",
+    "label": "View"
+   }
+  ],
+  "servicesTitle": "What I can build for you",
+  "services": [
+   {
+    "name": "Web apps and internal tools",
+    "text": "Dashboards, booking, billing and tracking systems that replace the spreadsheet your team has outgrown."
+   },
+   {
+    "name": "AI agents with limits",
+    "text": "Assistants for WhatsApp or the web that answer, sort and act, with written rules on anything sensitive."
+   },
+   {
+    "name": "Mobile apps",
+    "text": "Android and cross-platform apps that keep working offline."
+   },
+   {
+    "name": "IoT and automation",
+    "text": "Sensors, controllers and the software that turns their readings into decisions."
+   }
+  ],
+  "how": "I work in Spanish and English, on UTC−5, the same clock as New York in winter.",
+  "expTitle": "Experience",
+  "jobs": [
+   {
+    "role": "Full-stack developer",
+    "org": "Lambda Agencia de Contenidos",
+    "dates": "Jun 2025 to Sep 2026",
+    "text": "CRM with a WhatsApp assistant and task board, designed to replace Monday.com. Mixing menus with AI cut the estimated AI cost by 30 to 50%."
+   },
+   {
+    "role": "Researcher",
+    "org": "CiTeSoft, UNSA (CONCYTEC)",
+    "dates": "Dec 2025 to Sep 2026",
+    "text": "AI-assisted leg prosthesis and a blockchain traceability design for alpaca fiber."
+   },
+   {
+    "role": "CTO",
+    "org": "NextTrip",
+    "dates": "2025",
+    "text": "Tourism platform with offline NFC check-in. First place at the GreenTech Challenge (Oracle, UTEC)."
+   }
+  ],
+  "eduTitle": "Education",
+  "edus": [
+   {
+    "name": "Systems Engineering",
+    "org": "Universidad Nacional de San Agustín",
+    "when": "2024 to 2028, in progress"
+   },
+   {
+    "name": "Electronics and Industrial Automation",
+    "org": "TECSUP",
+    "when": "In progress"
+   },
+   {
+    "name": "Aspire Leadership Program",
+    "org": "Harvard",
+    "when": "Alumni"
+   }
+  ],
+  "awardsTitle": "Recognition",
+  "awards": [
+   "First place, Innovathon Mollendo 2026",
+   "First place, Mec-Hackathon PERUMEC 2026",
+   "First place, Wichariy 2026",
+   "First place in the Elite category, Cuscontest 2026",
+   "Rank 378 of 8,682 teams at IEEEXtreme 20.0, competing alone",
+   "President, Robotics and Industrial Automation Committee, ACM UNSA"
+  ],
+  "contactTitle": "Have something that needs building?",
+  "contactText": "Tell me what it should do and when you need it. I’ll reply with questions, a scope and a price."
+ },
+ {
+  "id": "es",
+  "title": "Edson Subia, desarrollador full stack e IoT",
+  "desc": "Edson Subia desarrolla aplicaciones web, agentes de IA y sistemas industriales desde Arequipa, Perú. Disponible para trabajo freelance y remoto.",
+  "h1": "Software que mueve cosas reales.",
+  "sub": "Soy Edson Subia, desarrollador full stack e IoT en Arequipa, Perú. Hago aplicaciones web, agentes de IA y sistemas industriales, y tomo trabajos freelance y remotos.",
+  "mail": "Escríbeme",
+  "getcv": "Descargar CV",
+  "cv": "CV-SUBIA-EDSON.pdf",
+  "skip": "Ir al contenido",
+  "role": "Mi parte",
+  "cases": [
+   {
+    "id": "factory",
+    "title": "Una celda de fábrica que se opera desde el navegador",
+    "text": "Para el Smart Factory Challenge de HRFEST 2026 había que separar dos materias primas por color, convertirlas en tapas y bases, y contarlas. Hice el programa del PLC, el tablero de control y el gemelo digital que viste arriba.",
+    "role": "Diseño, lógica del PLC, simulador e interfaz.",
+    "facts": [
+     "28 sensores",
+     "CODESYS, Factory I/O, Three.js"
+    ],
+    "links": [
+     {
+      "label": "Abrir el tablero de control",
+      "url": "/demos/smart-factory/?view=3d"
+     },
+     {
+      "label": "Código fuente",
+      "url": "https://github.com/Q3son/Concurso_PLC"
+     }
+    ]
+   },
+   {
+    "id": "ciclatambo",
+    "title": "La prueba de que una parcela no se quemó",
+    "text": "En el Valle de Tambo la pajilla de arroz se quema porque retirarla cuesta. CiclaTambo la recoge gratis, la convierte en biochar y sustrato, y sigue cada lote por diez etapas, desde la parcela hasta un sello público con código QR.",
+    "role": "Fundador de Anovum; plataforma y arquitectura de la solución, en un equipo de cinco.",
+    "facts": [
+     "1.er puesto, Innovathon Mollendo 2026",
+     "Accesos distintos para agricultor, recolector, planta, vivero, municipio y auditor",
+     "Prototipo funcional con datos sintéticos"
+    ],
+    "links": [
+     {
+      "label": "Seguir un lote en la demo en vivo",
+      "url": "https://ciclatambo.vercel.app/demo"
+     }
+    ]
+   },
+   {
+    "id": "rimay",
+    "title": "Control por voz para una mina sin internet",
+    "text": "Quien opera un camión de explosivos tiene las manos ocupadas. RIMAY le permite dar órdenes por voz, sin conexión, y las entrega al controlador de la máquina, que siempre tiene la última palabra. Probamos cuatro versiones con seis hablantes y 236 órdenes cada una.",
+    "role": "Líder de equipo y desarrollador.",
+    "facts": [
+     "2.º puesto, Innova Sur 2026",
+     "308 ms de respuesta promedio"
+    ],
+    "links": []
+   },
+   {
+    "id": "pain",
+    "title": "Valoración del dolor en apendicitis aguda, en Emergencia",
+    "text": "App Android para un estudio doctoral en enfermería. El personal registra el dolor de 0 a 10, la app recuerda cuándo reevaluar y el médico recibe una alerta si el paciente empeora. Funciona sin conexión, con accesos distintos para enfermería, médicos y jefatura.",
+    "role": "Único desarrollador.",
+    "facts": [
+     "191 pruebas automatizadas",
+     "React Native, TypeScript, SQLite",
+     "Prototipo funcional en pruebas; los pacientes que se ven son simulados"
+    ],
+    "links": []
+   },
+   {
+    "id": "iris",
+    "title": "Un agente de IA que un banco podría auditar",
+    "text": "IRIS atiende cargos no reconocidos en español y portugués. El modelo solo interpreta el lenguaje. Lo que toca dinero, identidad y permisos lo deciden reglas escritas, así que cada decisión se puede rastrear.",
+    "role": "Despliegue, integración del proveedor de IA y pitch, en un equipo de tres.",
+    "facts": [
+     "26 de 26 casos resueltos en evaluación simulada",
+     "Python, FastAPI, scikit-learn"
+    ],
+    "links": [
+     {
+      "label": "Probar la demo (tarda un minuto en despertar)",
+      "url": "https://iris-bot-ta1u.onrender.com"
+     },
+     {
+      "label": "Código fuente",
+      "url": "https://github.com/yughiyami/factored-hackathon-2026-eris"
+     }
+    ]
+   },
+   {
+    "id": "rikuy",
+    "title": "Un laboratorio de ciencias para colegios que no tienen uno",
+    "text": "Un celular bajo una pirámide de acrílico proyecta modelos 3D que flotan en el aire. Los estudiantes conversan con un tutor que cambia la escena y responde con preguntas, mientras el docente ve qué entiende cada grupo.",
+    "role": "Cocreador y desarrollador, con Daniel Marrón.",
+    "facts": [
+     "Probado por tres docentes y el director de un colegio",
+     "TypeScript, React, Three.js"
+    ],
+    "links": [
+     {
+      "label": "Código fuente",
+      "url": "https://github.com/Q3son/rikuy-lab"
+     }
+    ]
+   }
+  ],
+  "chart": {
+   "title": "Órdenes correctas de 236",
+   "rows": [
+    {
+     "name": "Vocabulario abierto (base)",
+     "value": 131
+    },
+    {
+     "name": "Segunda versión",
+     "value": 176
+    },
+    {
+     "name": "Tercera versión",
+     "value": 192
+    },
+    {
+     "name": "Sistema completo",
+     "value": 223
+    }
+   ],
+   "note": "Las acciones equivocadas bajaron de 50 a 2."
+  },
+  "alt": {
+   "ciclatambo": "Demo de CiclaTambo con las diez etapas de un lote de pajilla",
+   "factory": "Tablero de control con la vista 3D de la celda",
+   "pain": "Tres pantallas de la app: lista de pacientes, escala de dolor y tablero",
+   "iris": "Chat donde IRIS atiende un cargo no reconocido",
+   "rikuy": "Holograma del sistema digestivo en cuatro vistas reflejadas"
+  },
+  "venturesTitle": "Empresas y productos que empecé",
+  "ventures": [
+   {
+    "name": "WARPIN",
+    "text": "App social para universitarios, activa en todo el Perú en App Store y Google Play.",
+    "role": "Cofundador y desarrollador"
+   },
+   {
+    "name": "GEOSENTRY",
+    "text": "Monitoreo del terreno en minas a US$36 a 68 por nodo, frente a US$1,500 o más de los equipos comerciales. Ganador de la Mec-Hackathon de PERUMEC 2026.",
+    "role": "Cofundador y líder técnico"
+   },
+   {
+    "name": "Anovum",
+    "text": "Convierte residuos agrícolas en biochar y materiales para energía, con una plataforma de trazabilidad. Primer puesto en Innovathon Mollendo 2026 y Wichariy 2026.",
+    "role": "Fundador"
+   },
+   {
+    "name": "Auroboros",
+    "text": "Teléfono de bajo costo para zonas rurales, con ESP32 y LoRaWAN.",
+    "role": "Cofundador"
+   }
+  ],
+  "moreTitle": "Más proyectos",
+  "projects": [
+   {
+    "name": "Control de minivanes",
+    "text": "Cobros, gastos y mantenimientos por placa, para una empresa de transporte.",
+    "stack": "Next.js, Supabase",
+    "url": "https://github.com/Q3son/minivanes-control",
+    "label": "Código"
+   },
+   {
+    "name": "AppOptica",
+    "text": "Mide la distancia entre pupilas con la cámara del teléfono, para una óptica. La altura de montaje está en desarrollo.",
+    "stack": "Kotlin, MediaPipe",
+    "url": "",
+    "label": ""
+   },
+   {
+    "name": "TicketStorm",
+    "text": "Muestra paso a paso cómo compiten los hilos por las mismas entradas.",
+    "stack": "C++17",
+    "url": "/demos/ticketstorm/",
+    "label": "Demo en vivo"
+   },
+   {
+    "name": "BatVision",
+    "text": "Chaleco que avisa de obstáculos con vibración a personas con discapacidad visual.",
+    "stack": "C++, Raspberry Pi",
+    "url": "https://github.com/Q3son/BatVision",
+    "label": "Código"
+   },
+   {
+    "name": "Asistente de diseño estructural",
+    "text": "Agente de IA y motor de cálculo para diseñar placas de concreto, hecho con ingenieros civiles.",
+    "stack": "Python, ETABS",
+    "url": "",
+    "label": ""
+   },
+   {
+    "name": "NEXO+",
+    "text": "Plataforma de exportación para talleres textiles. Segundo puesto en Hackatón IDEA 2026.",
+    "stack": "Web",
+    "url": "",
+    "label": ""
+   },
+   {
+    "name": "Hall of Masks",
+    "text": "Videojuego narrativo hecho en 48 horas en Global Game Jam 2026.",
+    "stack": "Godot",
+    "url": "https://globalgamejam.org/games/2026/hall-masks-3",
+    "label": "Ver"
+   }
+  ],
+  "servicesTitle": "Lo que puedo construir para ti",
+  "services": [
+   {
+    "name": "Aplicaciones web y herramientas internas",
+    "text": "Sistemas de reservas, cobros y seguimiento que reemplazan el Excel que ya les quedó chico."
+   },
+   {
+    "name": "Agentes de IA con límites",
+    "text": "Asistentes para WhatsApp o la web que responden, ordenan y actúan, con reglas escritas para todo lo delicado."
+   },
+   {
+    "name": "Aplicaciones móviles",
+    "text": "Apps para Android y multiplataforma que siguen funcionando sin conexión."
+   },
+   {
+    "name": "IoT y automatización",
+    "text": "Sensores, controladores y el software que convierte sus lecturas en decisiones."
+   }
+  ],
+  "how": "Trabajo en español e inglés, en horario UTC−5.",
+  "expTitle": "Experiencia",
+  "jobs": [
+   {
+    "role": "Desarrollador full stack",
+    "org": "Lambda Agencia de Contenidos",
+    "dates": "Jun 2025 a sept 2026",
+    "text": "CRM con asistente de WhatsApp y tablero de tareas, diseñado para reemplazar Monday.com. Combinar menús con IA redujo entre 30 y 50 % el costo estimado de IA."
+   },
+   {
+    "role": "Investigador",
+    "org": "CiTeSoft, UNSA (CONCYTEC)",
+    "dates": "Dic 2025 a sept 2026",
+    "text": "Prótesis de pierna con IA y diseño de trazabilidad con blockchain para fibra de alpaca."
+   },
+   {
+    "role": "CTO",
+    "org": "NextTrip",
+    "dates": "2025",
+    "text": "Plataforma de turismo con registro NFC sin internet. Primer puesto en el GreenTech Challenge (Oracle, UTEC)."
+   }
+  ],
+  "eduTitle": "Educación",
+  "edus": [
+   {
+    "name": "Ingeniería de Sistemas",
+    "org": "Universidad Nacional de San Agustín",
+    "when": "2024 a 2028, en curso"
+   },
+   {
+    "name": "Electrónica y Automatización Industrial",
+    "org": "TECSUP",
+    "when": "En curso"
+   },
+   {
+    "name": "Aspire Leadership Program",
+    "org": "Harvard",
+    "when": "Alumni"
+   }
+  ],
+  "awardsTitle": "Reconocimientos",
+  "awards": [
+   "Primer puesto, Innovathon Mollendo 2026",
+   "Primer puesto, Mec-Hackathon PERUMEC 2026",
+   "Primer puesto, Wichariy 2026",
+   "Primer puesto en la categoría Élite, Cuscontest 2026",
+   "Puesto 378 de 8,682 equipos en IEEEXtreme 20.0, compitiendo solo",
+   "Presidente del Comité de Robótica y Automatización Industrial, ACM UNSA"
+  ],
+  "contactTitle": "¿Tienes algo por construir?",
+  "contactText": "Cuéntame qué debe hacer y para cuándo lo necesitas. Te respondo con preguntas, un alcance y un precio."
+ }
+]
