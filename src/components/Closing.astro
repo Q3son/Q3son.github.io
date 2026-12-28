@@ -72,6 +72,8 @@ const still = await getImage({ src: closing, widths: [720, 1280, 1920], format: 
         if (!e.isIntersecting) return;
         seen.disconnect();
         video.addEventListener('playing', () => video.classList.add('on'), { once: true });
+        // once gathered, the sharp still takes over; it is under the last frame before the video goes
+        video.addEventListener('ended', () => video.parentElement!.querySelector('img')!.decode().catch(() => {}).then(() => video.classList.remove('on')), { once: true });
         video.play().catch(() => {});
       }, { threshold: .5 }).observe(video.parentElement!);
     }, { rootMargin: '100% 0px' }).observe(video.parentElement!);
