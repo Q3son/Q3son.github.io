@@ -1,5 +1,9 @@
 ---
+import { existsSync } from 'node:fs';
 import { getImage } from 'astro:assets';
+import Signals from './Signals.astro';
+import pins from '../content/pins.json';
+import { live } from '../content/live';
 import real from '../assets/cover/real.png';
 import soft from '../assets/cover/soft.png';
 import tallReal from '../assets/cover/tall-real.png';
@@ -10,6 +14,9 @@ import { MAIL } from '../lib/const';
 interface Props { lang: Lang; h1: string; sub: string; mail: string; getcv: string; cv: string }
 const { lang, h1, sub, mail, getcv, cv } = Astro.props;
 const t = ui[lang];
+const l = live[lang];
+// Never ask the browser for a loop that has not been rendered.
+const loop = (name: string) => (existsSync(`public/media/${name}.webm`) ? `/media/${name}` : undefined);
 const pic = async (src: ImageMetadata, widths: number[]) =>
   getImage({ src, widths, format: 'avif', quality: 60, width: widths.at(-1) });
 const [wide, wideSoft, tall, tallS] = await Promise.all([
@@ -23,15 +30,17 @@ const [wide, wideSoft, tall, tallS] = await Promise.all([
         <source media="(max-aspect-ratio: 1/1)" srcset={tall.srcSet.attribute} sizes="100vw" />
         <img src={wide.src} srcset={wide.srcSet.attribute} sizes="100vw" width="1920" height="1080" alt={t.coverAlt} fetchpriority="high" />
       </picture>
-      <video data-src="/media/cover-real" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      {loop('cover-real') && <video data-src={loop('cover-real')} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>}
     </div>
     <div class="layer soft">
       <picture>
         <source media="(max-aspect-ratio: 1/1)" srcset={tallS.srcSet.attribute} sizes="100vw" />
         <img src={wideSoft.src} srcset={wideSoft.srcSet.attribute} sizes="100vw" width="1920" height="1080" alt={t.softAlt} />
       </picture>
-      <video data-src="/media/cover-soft" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      {loop('cover-soft') && <video data-src={loop('cover-soft')} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>}
     </div>
+      <Signals lang={lang} kind="wide" w={1920} h={1080} pins={pins.wide} state={[1610, 455]} />
+      <Signals lang={lang} kind="tall" w={1170} h={2532} pins={pins.tall} state={pins.tallState} />
   </div>
   <div class="say">
     <h1 id="h1">{h1}</h1>
@@ -40,17 +49,18 @@ const [wide, wideSoft, tall, tallS] = await Promise.all([
       <a class="btn" href={`mailto:${MAIL}`}>{mail}</a>
       <a class="btn alt" href={`/${cv}`}>{getcv}</a>
     </div>
+    <p class="status"><strong data-run={l.running} data-stop={l.halted}>{l.running}</strong> {l.sim}</p>
   </div>
   <div class="line">
     <span class="tag" aria-hidden="true">{t.real}</span>
     <span class="tag right" aria-hidden="true">{t.software}</span>
-    <input type="range" min="0" max="100" value="62" aria-label={t.compare} />
+    <input type="range" min="0" max="100" value="57" aria-label={t.compare} />
   </div>
-  <button type="button" class="pause" hidden data-play={t.play} data-pause={t.pause}>{t.pause}</button>
+  <button type="button" class="estop" aria-label={l.stopName} data-start-name={l.startName} data-stop-name={l.stopName} data-start={l.start} data-stop={l.stop}>{l.stop}</button>
 </section>
 
 <style>
-  .cover { --cut: 62%; position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--night); }
+  .cover { --cut: 57%; position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--night); }
   .media, .layer, .layer :global(img), .layer video { position: absolute; inset: 0; width: 100%; height: 100%; }
   .layer :global(img), .layer video { object-fit: cover; object-position: 60% 100%; }
   .layer video { opacity: 0; }
@@ -68,7 +78,25 @@ const [wide, wideSoft, tall, tallS] = await Promise.all([
   input { position: absolute; left: 0; right: 0; bottom: 6px; width: 100%; height: 40px; appearance: none; background: none; cursor: ew-resize; touch-action: pan-y; }
   input::-webkit-slider-thumb { appearance: none; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cpath d='M7 1 1 7l6 6M15 1l6 6-6 6' fill='none' stroke='%230c1238' stroke-width='3'/%3E%3C/svg%3E") center no-repeat; }
   input::-moz-range-thumb { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--yellow); }
-  .pause { position: absolute; right: 12px; top: calc(var(--bar) + 10px); min-height: 40px; padding: 0 12px; border: 1px solid rgb(255 255 255 / .5); border-radius: 6px; background: rgb(2 10 58 / .7); color: inherit; font: inherit; font-size: .875rem; cursor: pointer; }
+  .estop { position: absolute; right: clamp(12px, 2vw, 28px); top: calc(var(--bar) + 14px); width: 62px; height: 62px; border-radius: 50%; border: 5px solid var(--yellow); background: #c4241f; color: #fff; font: 800 .75rem/1 Archivo, sans-serif; cursor: pointer; }
+  .media { container-type: size; }
+  .say .status { display: none; }
+  .cover.stopped .status strong { color: #ff6b66; }
+  .cover :global(.signals) { position: absolute; bottom: 0; width: max(100cqw, calc(100cqh * var(--ratio))); aspect-ratio: var(--ratio); left: calc((100cqw - max(100cqw, calc(100cqh * var(--ratio)))) * .6); pointer-events: none; }
+  .cover :global(.signals.tall) { display: none; left: calc((100cqw - max(100cqw, calc(100cqh * var(--ratio)))) * .5); }
+  .cover :global(.signals svg) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cover :global(.signals path) { stroke: #ffc21a; stroke-width: 2; fill: none; }
+  .cover :global(.signals circle) { fill: #ffc21a; }
+  .cover :global(.signals ul) { list-style: none; }
+  .cover :global(.signals li) { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; padding: .3em .6em; background: #050b36; border: 1px solid var(--yellow); font-size: clamp(.75rem, 1.5vmin, 1.05rem); }
+  .cover :global(.signals small) { color: #aab3ee; margin-left: .3em; font-size: .75em; }
+  .cover :global(.signals .state) { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; text-align: center; font-size: clamp(.75rem, 1.6vmin, 1.1rem); line-height: 1.35; }
+  .cover :global(.signals .state strong) { display: block; font-size: 1.6em; font-weight: 800; font-stretch: 110%; color: var(--yellow); }
+  .cover.stopped .soft :global(img), .cover.stopped .soft video { filter: grayscale(.85) brightness(.85); }
+  .cover.stopped :global(.signals path) { stroke: #e5322d; }
+  .cover.stopped :global(.signals circle) { fill: #e5322d; }
+  .cover.stopped :global(.signals li) { border-color: #e5322d; }
+  .cover.stopped :global(.signals .state strong) { color: #ff6b66; }
   @media (max-aspect-ratio: 1/1) {
     .say { padding-top: calc(var(--bar) + 20px); }
     h1 { font-size: clamp(2.2rem, 10.5vw, 4rem); }
@@ -76,45 +104,73 @@ const [wide, wideSoft, tall, tallS] = await Promise.all([
     .cta { margin-top: 14px; }
     .line { height: 34%; }
     .layer :global(img) { object-position: 50% 100%; }
+    .cover :global(.signals.wide) { display: none; }
+    .cover :global(.signals.tall) { display: block; }
+    .cover :global(.signals.tall .state) { display: none; }
+    .say .status { display: block; margin-top: 12px; font-size: .875rem; line-height: 1.35; }
+    .status strong { display: block; font-size: 1.15rem; color: var(--yellow); }
+    .estop { top: auto; right: auto; left: 12px; bottom: 56px; }
   }
 </style>
 
 <script>
   const cover = document.querySelector<HTMLElement>('.cover')!;
   const range = cover.querySelector('input')!;
-  const set = () => cover.style.setProperty('--cut', `${range.value}%`);
+  const stop = cover.querySelector<HTMLButtonElement>('.estop')!;
+  const videos = [...cover.querySelectorAll('video')];
+
+  // A label belongs to the software side: it shows only when it fits right of the line.
+  const set = () => {
+    cover.style.setProperty('--cut', `${range.value}%`);
+    const box = cover.getBoundingClientRect();
+    const x = box.left + (box.width * Number(range.value)) / 100;
+    for (const tag of cover.querySelectorAll<HTMLElement>('.signals li, .signals .state')) {
+      const r = tag.getBoundingClientRect();
+      const show = !r.width || (r.left >= x && r.right <= box.right);
+      tag.style.visibility = show ? '' : 'hidden';
+      const line = tag.dataset.c && tag.closest('.signals')!.querySelector<SVGElement>(`g[data-c="${tag.dataset.c}"]`);
+      if (line) line.style.visibility = show ? '' : 'hidden';
+    }
+  };
   range.addEventListener('input', set);
+  addEventListener('resize', set);
+  document.fonts.ready.then(set);
   set();
+
+  let stopped = false, seen = true, loaded = false;
+  const sync = () => { const [a, b] = videos; if (b && Math.abs(b.currentTime - a.currentTime) > .08) b.currentTime = a.currentTime; };
+  const apply = () => { if (loaded) for (const v of videos) !stopped && seen ? v.play().catch(() => {}) : v.pause(); };
+
+  stop.addEventListener('click', () => {
+    stopped = !stopped;
+    cover.classList.toggle('stopped', stopped);
+    stop.textContent = (stopped ? stop.dataset.start : stop.dataset.stop) ?? '';
+    stop.setAttribute('aria-label', (stopped ? stop.dataset.startName : stop.dataset.stopName) ?? '');
+    for (const t of cover.querySelectorAll<HTMLElement>('.signals li b, .signals .state strong, .status strong')) {
+      const from = (t.closest('li') ?? t) as HTMLElement;
+      t.textContent = (stopped ? from.dataset.stop : from.dataset.run) ?? '';
+    }
+    set(); apply(); sync();
+  });
 
   // The loop is an extra for wide screens with motion and data to spare; the stills carry everything else.
   const still = matchMedia('(prefers-reduced-motion: reduce), (max-aspect-ratio: 1/1), (max-width: 899px)').matches
     || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  if (!still) {
-    const [real, soft] = cover.querySelectorAll('video');
-    const button = cover.querySelector<HTMLButtonElement>('.pause')!;
-    let wanted = true, seen = true;
-    const sync = () => { if (Math.abs(soft.currentTime - real.currentTime) > .08) soft.currentTime = real.currentTime; };
-    const apply = () => {
-      for (const v of [real, soft]) wanted && seen ? v.play().catch(() => {}) : v.pause();
-    };
+  if (!still && videos.length === 2) {
     const load = () => {
-      for (const v of [real, soft]) {
+      for (const v of videos) {
         for (const [ext, type] of [['webm', 'video/webm'], ['mp4', 'video/mp4']]) {
           const s = document.createElement('source');
           s.src = `${v.dataset.src}.${ext}`; s.type = type; v.append(s);
         }
-        v.addEventListener('playing', () => { v.classList.add('on'); button.hidden = false; sync(); }, { once: true });
+        v.addEventListener('playing', () => { v.classList.add('on'); sync(); }, { once: true });
         v.preload = 'auto'; v.load();
       }
-      real.addEventListener('timeupdate', sync);
+      loaded = true;
+      videos[0].addEventListener('timeupdate', sync);
       apply();
     };
-    button.addEventListener('click', () => {
-      wanted = !wanted;
-      button.textContent = (wanted ? button.dataset.pause : button.dataset.play) ?? '';
-      apply(); sync();
-    });
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (real.childElementCount) apply(); }).observe(cover);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; apply(); }).observe(cover);
     addEventListener('load', () => setTimeout(load, 300), { once: true });
   }
 </script>
