@@ -25,7 +25,7 @@ const max = Math.max(...d.chart.rows.map((r) => r.value));
 
   <section id="about" class:list={['about', { photo }]} aria-labelledby="about-h">
     <h2 id="about-h">{me.title}</h2>
-    <div>{me.paragraphs.map((p) => <p>{p}</p>)}</div>
+    <div>{me.paragraphs.map((p) => <p set:html={p} />)}<p class="studies">{me.studies}</p></div>
     {photo && <img src="/img/edson-charla.jpg" alt={me.photoAlt} loading="lazy" />}
   </section>
 
@@ -93,6 +93,8 @@ const max = Math.max(...d.chart.rows.map((r) => r.value));
   .spec li { border-top: 3px solid var(--blue); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
   .spec a, .after a, .links a, .rows span a { display: inline-block; padding-block: 6px; }
   .after { margin-top: 28px; color: var(--ink-soft); }
+  .about h2 { font-size: clamp(2.2rem, 5vw, 4rem); max-width: 18ch; }
+  .about .studies { font-size: .95rem; color: var(--ink-soft); }
   .about div { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.45; display: grid; gap: 16px; }
   .about div p { max-width: 52ch; }
   .about.photo { display: grid; grid-template-columns: 1.4fr 1fr; column-gap: 40px; }
