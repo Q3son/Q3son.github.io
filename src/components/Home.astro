@@ -3,6 +3,7 @@ import { getEntry } from 'astro:content';
 import Cover from './Cover.astro';
 import Featured from './Featured.astro';
 import Rest from './Rest.astro';
+import Closing from './Closing.astro';
 import Layout from '../layouts/Layout.astro';
 import type { Lang } from '../lib/ui';
 
@@ -16,4 +17,5 @@ const d = entry.data;
   <Cover lang={lang} h1={d.h1} sub={d.sub} mail={d.mail} getcv={d.getcv} cv={d.cv} />
   <Featured lang={lang} d={d} />
   <Rest lang={lang} d={d} />
+  <Closing lang={lang} d={d} />
 </Layout>
