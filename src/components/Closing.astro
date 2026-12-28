@@ -1,0 +1,81 @@
+---
+import { getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import closing from '../assets/closing.png';
+import { ui, type Lang } from '../lib/ui';
+import { GH, LI, MAIL } from '../lib/const';
+
+interface Props { lang: Lang; d: CollectionEntry<'site'>['data'] }
+const { lang, d } = Astro.props;
+const t = ui[lang];
+const still = await getImage({ src: closing, widths: [720, 1280, 1920], format: 'avif', quality: 70, width: 1920 });
+---
+<footer id="contact" class="closing">
+  <div class="art">
+    <img src={still.src} srcset={still.srcSet.attribute} sizes="(max-width: 699px) 180vw, 100vw" width="1920" height="1080" loading="lazy" alt={t.qrAlt} />
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/media/closing"></video>
+  </div>
+  <div class="say">
+    <h2>{d.contactTitle}</h2>
+    <p>{d.contactText}</p>
+    <p><a class="mail" href={`mailto:${MAIL}`}>{MAIL}</a></p>
+    <p class="out"><a class="btn alt" href={`/${d.cv}`}>{d.getcv}</a><a href={GH}>{t.github}</a><a href={LI}>{t.linkedin}</a></p>
+    <p class="name">Edson Fabricio Subia Huaicane, Arequipa, {lang === 'en' ? 'Peru' : 'Perú'}</p>
+  </div>
+</footer>
+
+<style>
+  .closing { scroll-margin-top: calc(-1 * var(--bar)); position: relative; overflow: hidden; background: #000b55; }
+  .art { position: relative; height: min(56vw, 70svh); margin-top: var(--bar); overflow: hidden; }
+  .art img, .art video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .art video { opacity: 0; }
+  .art video.on { opacity: 1; }
+  .say { position: relative; padding: 24px var(--pad) 48px; display: grid; gap: 18px; max-width: 40rem; }
+  h2 { font-size: clamp(1.9rem, 3.2vw, 3.2rem); }
+  .mail { display: inline-block; min-height: 44px; font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 750; color: var(--yellow); overflow-wrap: anywhere; }
+  .out { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+  .out a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+  .name { color: var(--paper-soft); font-size: .9rem; }
+  /* Tablets and squarer screens: the whole frame, with the code (36% across it) in the middle and its edge faded. */
+  @media (min-width: 700px) {
+    .art img, .art video { inset: 0 auto 0 calc(50% - min(56vw, 70svh) * .64); width: auto; max-width: none; aspect-ratio: 16/9; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%); mask-image: linear-gradient(90deg, transparent, #000 9%); }
+  }
+  @media (max-width: 699px) {
+    .art { height: min(100vw, 60svh); }
+    .art img, .art video { object-position: 18% center; }
+  }
+  /* Side by side only where there is room: the cubes reach 88% across the frame while they gather, so the frame is
+     sized to keep that point left of the text, with 32px to spare. */
+  @media (min-width: 1301px) and (min-aspect-ratio: 3/2) {
+    .closing { --say: min(28rem, 32vw); min-height: max(100svh, 600px); display: flex; align-items: center; justify-content: flex-end; }
+    .art { position: absolute; left: 0; bottom: 0; margin: 0; height: auto; aspect-ratio: 16/9; width: min((100% - var(--say) - var(--pad) - 32px) / .78, 100svh * 16 / 9); transform: translateX(-10%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 89%, transparent), linear-gradient(transparent, #000 7%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 9%, #000 89%, transparent), linear-gradient(transparent, #000 7%); mask-composite: intersect; }
+    .art img, .art video { inset: 0; width: 100%; aspect-ratio: auto; -webkit-mask-image: none; mask-image: none; }
+    .say { width: var(--say); margin-right: var(--pad); padding: calc(var(--bar) + 16px) 0 32px; }
+  }
+</style>
+
+<script>
+  // The cubes gather once, when the section is close; without motion or with data saving the finished code is enough.
+  const video = document.querySelector<HTMLVideoElement>('.closing video')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (!still) {
+    new IntersectionObserver(([entry], near) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      for (const [ext, type] of [['webm', 'video/webm'], ['mp4', 'video/mp4']]) {
+        const s = document.createElement('source');
+        s.src = `${video.dataset.src}.${ext}`; s.type = type; video.append(s);
+      }
+      video.load();
+      new IntersectionObserver(([e], seen) => {
+        if (!e.isIntersecting) return;
+        seen.disconnect();
+        video.addEventListener('playing', () => video.classList.add('on'), { once: true });
+        // once gathered, the sharp still takes over; it is under the last frame before the video goes
+        video.addEventListener('ended', () => video.parentElement!.querySelector('img')!.decode().catch(() => {}).then(() => video.classList.remove('on')), { once: true });
+        video.play().catch(() => {});
+      }, { threshold: .5 }).observe(video.parentElement!);
+    }, { rootMargin: '100% 0px' }).observe(video.parentElement!);
+  }
+</script>

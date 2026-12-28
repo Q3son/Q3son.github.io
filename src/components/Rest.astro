@@ -1,0 +1,124 @@
+---
+// Sections 4 to 7: the calm, light part of the page.
+import { existsSync } from 'node:fs';
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { about, specialities } from '../content/about';
+import type { Lang } from '../lib/ui';
+
+interface Props { lang: Lang; d: CollectionEntry<'site'>['data'] }
+const { lang, d } = Astro.props;
+const sp = specialities[lang];
+const me = about[lang];
+const photo = existsSync('public/img/edson-charla.jpg');
+const others = ['rimay', 'rikuy'].map((id) => d.cases.find((c) => c.id === id)!);
+const max = Math.max(...d.chart.rows.map((r) => r.value));
+---
+<div class="calm">
+  <section id="services" aria-labelledby="services-h">
+    <h2 id="services-h">{sp.title}</h2>
+    <ul class="spec">
+      {sp.lines.map((l) => <li><h3>{l.name}</h3><p>{l.text}</p><a href={l.href}>{l.proof}</a></li>)}
+    </ul>
+    <p class="after">{sp.also} <a href="#pain">{sp.alsoLink}</a>. {d.how}</p>
+  </section>
+
+  <section id="about" class:list={['about', { photo }]} aria-labelledby="about-h">
+    <h2 id="about-h">{me.title}</h2>
+    <div>{me.paragraphs.map((p) => <p set:html={p} />)}<p class="studies">{me.studies}</p></div>
+    {photo && <img src="/img/edson-charla.jpg" alt={me.photoAlt} loading="lazy" />}
+  </section>
+
+  <section id="more" aria-labelledby="ventures-h">
+    <h2 id="ventures-h">{d.venturesTitle}</h2>
+    <ul class="rows">
+      {d.ventures.map((v) => <li><h3>{v.name}</h3><p>{v.text}</p><span>{v.role}</span></li>)}
+    </ul>
+    <h2>{d.moreTitle}</h2>
+    {others.map((c) => (
+      <article id={c.id}>
+        <div>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+          <p><b>{d.role}:</b> {c.role}</p>
+          <ul>{c.facts.map((f) => <li>{f}</li>)}</ul>
+          {c.links.length > 0 && <p class="links">{c.links.map((l) => <a href={l.url}>{l.label}</a>)}</p>}
+        </div>
+        {c.id === 'rimay' ? (
+          <figure>
+            <figcaption>{d.chart.title}</figcaption>
+            <dl>{d.chart.rows.map((r, i) => <div class:list={{ full: i === d.chart.rows.length - 1 }}><dt>{r.name}</dt><dd><i style={`--v:${(r.value / max).toFixed(3)}`}></i><b>{r.value}</b></dd></div>)}</dl>
+            <p>{d.chart.note}</p>
+          </figure>
+        ) : (
+          <img src="/img/rikuy.webp" width="1360" height="850" alt={d.alt.rikuy} loading="lazy" />
+        )}
+      </article>
+    ))}
+    <ul class="rows">
+      {d.projects.map((p) => <li><h3>{p.name}</h3><p>{p.text}</p><span>{p.stack}{p.url && <> <a href={p.url} aria-label={`${p.label}: ${p.name}`}>{p.label}</a></>}</span></li>)}
+    </ul>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <h2 id="exp-h">{d.expTitle}</h2>
+    <ul class="rows">
+      {d.jobs.map((j) => <li><h3>{j.role}, {j.org}</h3><p>{j.text}</p><span>{j.dates}</span></li>)}
+    </ul>
+    <div class="two">
+      <div>
+        <h2>{d.eduTitle}</h2>
+        <ul class="plain">{d.edus.map((e) => <li><h3>{e.name}</h3><p>{e.org}. {e.when}.</p></li>)}</ul>
+      </div>
+      <div>
+        <h2>{d.awardsTitle}</h2>
+        <ul class="plain">{d.awards.map((a) => <li>{a}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .calm { background: var(--sillar); color: var(--ink); }
+  .calm :focus-visible { outline-color: var(--blue); }
+  section { max-width: 1180px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) var(--pad) 0; }
+  section:last-child { padding-bottom: clamp(48px, 7vw, 96px); }
+  h2 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); margin-bottom: 24px; }
+  h2:not(:first-child) { margin-top: 56px; }
+  h3 { font-size: 1.15rem; line-height: 1.25; }
+  p { max-width: 68ch; }
+  a { color: var(--blue); font-weight: 650; }
+  ul { list-style: none; }
+  .spec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .spec li { border-top: 3px solid var(--blue); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .spec a, .after a, .links a, .rows span a { display: inline-block; padding-block: 6px; }
+  .after { margin-top: 28px; color: var(--ink-soft); }
+  .about h2 { font-size: clamp(2.2rem, 5vw, 4rem); max-width: 18ch; }
+  .about :global(a) { color: var(--blue); font-weight: 650; }
+  .about .studies { font-size: .95rem; color: var(--ink-soft); }
+  .about div { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.45; display: grid; gap: 16px; }
+  .about div p { max-width: 52ch; }
+  .about.photo { display: grid; grid-template-columns: 1.4fr 1fr; column-gap: 40px; }
+  .about.photo h2 { grid-column: 1 / -1; }
+  .about img { border-radius: 8px; }
+  .rows li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 14rem); gap: 6px 28px; padding: 18px 0; border-top: 1px solid #c9cde0; }
+  .rows span { color: var(--ink-soft); font-size: .95rem; }
+  article { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; padding: 28px 0; border-top: 1px solid #c9cde0; }
+  article p { margin-top: 10px; }
+  article ul { margin-top: 10px; padding-left: 1.1em; list-style: disc; color: var(--ink-soft); }
+  article img { width: 100%; height: auto; border-radius: 8px; }
+  figure { background: #fff; border-radius: 8px; padding: 20px; }
+  figcaption { font-weight: 700; margin-bottom: 14px; }
+  dl div { margin-bottom: 10px; }
+  dt { font-size: .9rem; color: var(--ink-soft); }
+  dd { display: flex; align-items: center; gap: 10px; }
+  dd i { height: 14px; width: calc(var(--v) * (100% - 3rem)); background: #8d96c4; border-radius: 3px; }
+  .full dd i { background: var(--blue); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px; }
+  .two h2 { margin-top: 0; }
+  .plain li { padding: 12px 0; border-top: 1px solid #c9cde0; }
+  @media (max-width: 800px) {
+    .spec, .rows li, article, .two, .about.photo { grid-template-columns: minmax(0, 1fr); }
+    .spec { gap: 24px; }
+  }
+</style>
