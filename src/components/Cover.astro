@@ -119,16 +119,44 @@ const [wide, wideSoft, tall, tallS] = await Promise.all([
   const stop = cover.querySelector<HTMLButtonElement>('.estop')!;
   const videos = [...cover.querySelectorAll('video')];
 
-  // A label belongs to the software side: it shows only when it fits right of the line.
+  // What a label may never cover: each line of text, the buttons, the two side tags and the top bar.
+  const busy = () => {
+    const out: DOMRect[] = [];
+    for (const el of document.querySelectorAll<HTMLElement>('.bar, .cover .btn, .cover .estop, .cover .line .tag'))
+      out.push(el.getBoundingClientRect());
+    const walk = document.createTreeWalker(cover.querySelector('.say')!, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    while (walk.nextNode()) { range.selectNodeContents(walk.currentNode); out.push(...range.getClientRects()); }
+    return out.filter((r) => r.width);
+  };
+  // Does the segment a-b enter the box (grown by m)? Clip it against each side.
+  const crosses = (a: DOMPoint, b: DOMPoint, r: DOMRect, m = 6) => {
+    let from = 0, to = 1;
+    const dx = b.x - a.x, dy = b.y - a.y;
+    for (const [p, q] of [[-dx, a.x - r.left + m], [dx, r.right + m - a.x], [-dy, a.y - r.top + m], [dy, r.bottom + m - a.y]]) {
+      if (p === 0) { if (q < 0) return false; continue; }
+      const t = q / p;
+      if (p < 0) from = Math.max(from, t); else to = Math.min(to, t);
+    }
+    return from <= to;
+  };
+
+  // A label belongs to the software side: it shows only when it fits right of the line and touches no text or button.
   const set = () => {
     cover.style.setProperty('--cut', `${range.value}%`);
     const box = cover.getBoundingClientRect();
     const x = box.left + (box.width * Number(range.value)) / 100;
+    const taken = busy();
     for (const tag of cover.querySelectorAll<HTMLElement>('.signals li, .signals .state')) {
       const r = tag.getBoundingClientRect();
-      const show = !r.width || (r.left >= x && r.right <= box.right);
+      const line = tag.dataset.c ? tag.closest('.signals')!.querySelector<SVGGElement>(`g[data-c="${tag.dataset.c}"]`) : null;
+      let ray: DOMPoint[] = [];
+      const path = line?.querySelector('path'), screen = path?.getScreenCTM();
+      if (path && screen) ray = [0, path.getTotalLength()].map((d) => path.getPointAtLength(d).matrixTransform(screen));
+      const hit = taken.some((t) => (r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top)
+        || (ray.length === 2 && crosses(ray[0], ray[1], t)));
+      const show = !r.width || (r.left >= x && r.right <= box.right && !hit);
       tag.style.visibility = show ? '' : 'hidden';
-      const line = tag.dataset.c && tag.closest('.signals')!.querySelector<SVGElement>(`g[data-c="${tag.dataset.c}"]`);
       if (line) line.style.visibility = show ? '' : 'hidden';
     }
   };
