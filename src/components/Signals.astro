@@ -1,0 +1,22 @@
+---
+// Leader lines and labels drawn in the pixels of one framing of the cover.
+import { live } from '../content/live';
+import type { Lang } from '../lib/ui';
+
+interface Props { lang: Lang; w: number; h: number; pins: { code: string; x: number; y: number; sx: number; sy: number }[]; state: number[]; kind: string }
+const { lang, w, h, pins, state, kind } = Astro.props;
+const t = live[lang];
+const at = (x: number, y: number) => `left:${((x / w) * 100).toFixed(2)}%;top:${((y / h) * 100).toFixed(2)}%`;
+---
+<div class:list={['signals', kind]} style={`--ratio:${(w / h).toFixed(4)}`}>
+  <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true">
+    {pins.map((p) => <g data-c={p.code}><path d={`M${p.x} ${p.y}L${p.sx} ${p.sy}`} /><circle cx={p.x} cy={p.y} r="6" /></g>)}
+  </svg>
+  <ul>
+    {pins.map((p) => {
+      const [name, run, stop] = t.labels[p.code];
+      return <li data-c={p.code} data-run={run} data-stop={stop} style={at(p.sx, p.sy)}>{name}: <b>{run}</b> <small>{p.code}</small></li>;
+    })}
+  </ul>
+  <p class="state" style={at(state[0], state[1])}><strong data-run={t.running} data-stop={t.halted}>{t.running}</strong>{t.sim}</p>
+</div>
