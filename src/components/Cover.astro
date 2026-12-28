@@ -1,0 +1,120 @@
+---
+import { getImage } from 'astro:assets';
+import real from '../assets/cover/real.png';
+import soft from '../assets/cover/soft.png';
+import tallReal from '../assets/cover/tall-real.png';
+import tallSoft from '../assets/cover/tall-soft.png';
+import { ui, type Lang } from '../lib/ui';
+import { MAIL } from '../lib/const';
+
+interface Props { lang: Lang; h1: string; sub: string; mail: string; getcv: string; cv: string }
+const { lang, h1, sub, mail, getcv, cv } = Astro.props;
+const t = ui[lang];
+const pic = async (src: ImageMetadata, widths: number[]) =>
+  getImage({ src, widths, format: 'avif', quality: 60, width: widths.at(-1) });
+const [wide, wideSoft, tall, tallS] = await Promise.all([
+  pic(real, [960, 1440, 1920]), pic(soft, [960, 1440, 1920]), pic(tallReal, [480, 780, 1170]), pic(tallSoft, [480, 780, 1170]),
+]);
+---
+<section class="cover" aria-labelledby="h1">
+  <div class="media">
+    <div class="layer">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset={tall.srcSet.attribute} sizes="100vw" />
+        <img src={wide.src} srcset={wide.srcSet.attribute} sizes="100vw" width="1920" height="1080" alt={t.coverAlt} fetchpriority="high" />
+      </picture>
+      <video data-src="/media/cover-real" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <div class="layer soft">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset={tallS.srcSet.attribute} sizes="100vw" />
+        <img src={wideSoft.src} srcset={wideSoft.srcSet.attribute} sizes="100vw" width="1920" height="1080" alt={t.softAlt} />
+      </picture>
+      <video data-src="/media/cover-soft" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    </div>
+  </div>
+  <div class="say">
+    <h1 id="h1">{h1}</h1>
+    <p>{sub}</p>
+    <div class="cta">
+      <a class="btn" href={`mailto:${MAIL}`}>{mail}</a>
+      <a class="btn alt" href={`/${cv}`}>{getcv}</a>
+    </div>
+  </div>
+  <div class="line">
+    <span class="tag" aria-hidden="true">{t.real}</span>
+    <span class="tag right" aria-hidden="true">{t.software}</span>
+    <input type="range" min="0" max="100" value="62" aria-label={t.compare} />
+  </div>
+  <button type="button" class="pause" hidden data-play={t.play} data-pause={t.pause}>{t.pause}</button>
+</section>
+
+<style>
+  .cover { --cut: 62%; position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--night); }
+  .media, .layer, .layer :global(img), .layer video { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .layer :global(img), .layer video { object-fit: cover; object-position: 60% 100%; }
+  .layer video { opacity: 0; }
+  .layer video.on { opacity: 1; }
+  .soft { clip-path: inset(0 0 0 var(--cut)); -webkit-mask-image: linear-gradient(transparent 44%, #000 60%); mask-image: linear-gradient(transparent 44%, #000 60%); }
+  .say { position: relative; padding: calc(var(--bar) + clamp(20px, 6vh, 72px)) var(--pad) 0; max-width: 56rem; pointer-events: none; }
+  .say > * { pointer-events: auto; }
+  h1 { font-size: clamp(2.5rem, min(6.4vw, 11vh), 6rem); font-stretch: 118%; max-width: 13ch; }
+  .say p { margin-top: 16px; max-width: 46ch; color: #dfe3ff; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .line { position: absolute; inset: auto 0 0; height: 30%; }
+  .line::before { content: ''; position: absolute; left: var(--cut); top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: linear-gradient(transparent, var(--yellow) 30%); }
+  .tag { position: absolute; bottom: 46px; right: calc(100% - var(--cut) + 14px); padding: 3px 10px; background: rgb(2 10 58 / .85); border-radius: 4px; font-weight: 700; font-size: .875rem; pointer-events: none; }
+  .tag.right { right: auto; left: calc(var(--cut) + 14px); }
+  input { position: absolute; left: 0; right: 0; bottom: 6px; width: 100%; height: 40px; appearance: none; background: none; cursor: ew-resize; touch-action: pan-y; }
+  input::-webkit-slider-thumb { appearance: none; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cpath d='M7 1 1 7l6 6M15 1l6 6-6 6' fill='none' stroke='%230c1238' stroke-width='3'/%3E%3C/svg%3E") center no-repeat; }
+  input::-moz-range-thumb { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--yellow); }
+  .pause { position: absolute; right: 12px; top: calc(var(--bar) + 10px); min-height: 40px; padding: 0 12px; border: 1px solid rgb(255 255 255 / .5); border-radius: 6px; background: rgb(2 10 58 / .7); color: inherit; font: inherit; font-size: .875rem; cursor: pointer; }
+  @media (max-aspect-ratio: 1/1) {
+    .say { padding-top: calc(var(--bar) + 20px); }
+    h1 { font-size: clamp(2.2rem, 10.5vw, 4rem); }
+    .say p { margin-top: 10px; font-size: .95rem; }
+    .cta { margin-top: 14px; }
+    .line { height: 34%; }
+    .layer :global(img) { object-position: 50% 100%; }
+  }
+</style>
+
+<script>
+  const cover = document.querySelector<HTMLElement>('.cover')!;
+  const range = cover.querySelector('input')!;
+  const set = () => cover.style.setProperty('--cut', `${range.value}%`);
+  range.addEventListener('input', set);
+  set();
+
+  // The loop is an extra for wide screens with motion and data to spare; the stills carry everything else.
+  const still = matchMedia('(prefers-reduced-motion: reduce), (max-aspect-ratio: 1/1), (max-width: 899px)').matches
+    || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (!still) {
+    const [real, soft] = cover.querySelectorAll('video');
+    const button = cover.querySelector<HTMLButtonElement>('.pause')!;
+    let wanted = true, seen = true;
+    const sync = () => { if (Math.abs(soft.currentTime - real.currentTime) > .08) soft.currentTime = real.currentTime; };
+    const apply = () => {
+      for (const v of [real, soft]) wanted && seen ? v.play().catch(() => {}) : v.pause();
+    };
+    const load = () => {
+      for (const v of [real, soft]) {
+        for (const [ext, type] of [['webm', 'video/webm'], ['mp4', 'video/mp4']]) {
+          const s = document.createElement('source');
+          s.src = `${v.dataset.src}.${ext}`; s.type = type; v.append(s);
+        }
+        v.addEventListener('playing', () => { v.classList.add('on'); button.hidden = false; sync(); }, { once: true });
+        v.preload = 'auto'; v.load();
+      }
+      real.addEventListener('timeupdate', sync);
+      apply();
+    };
+    button.addEventListener('click', () => {
+      wanted = !wanted;
+      button.textContent = (wanted ? button.dataset.pause : button.dataset.play) ?? '';
+      apply(); sync();
+    });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (real.childElementCount) apply(); }).observe(cover);
+    addEventListener('load', () => setTimeout(load, 300), { once: true });
+  }
+</script>
