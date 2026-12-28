@@ -20,7 +20,7 @@ const still = await getImage({ src: closing, widths: [720, 1280, 1920], format: 
     <p>{d.contactText}</p>
     <p><a class="mail" href={`mailto:${MAIL}`}>{MAIL}</a></p>
     <p class="out"><a class="btn alt" href={`/${d.cv}`}>{d.getcv}</a><a href={GH}>{t.github}</a><a href={LI}>{t.linkedin}</a></p>
-    <p class="name">Edson Fabricio Subia Huaicane, Arequipa, Perú</p>
+    <p class="name">Edson Fabricio Subia Huaicane, Arequipa, {lang === 'en' ? 'Peru' : 'Perú'}</p>
   </div>
 </footer>
 
