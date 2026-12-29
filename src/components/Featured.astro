@@ -4,10 +4,10 @@ import type { CollectionEntry } from 'astro:content';
 import Stage from './Stage.astro';
 import { featured, proof } from '../content/featured';
 import { ui, type Lang } from '../lib/ui';
-import factory from '../assets/stops/factory.png';
-import ciclatambo from '../assets/stops/ciclatambo.png';
-import pain from '../assets/stops/pain.png';
-import iris from '../assets/stops/iris.png';
+import factory from '../assets/stops/factory.webp';
+import ciclatambo from '../assets/stops/ciclatambo.webp';
+import pain from '../assets/stops/pain.webp';
+import iris from '../assets/stops/iris.webp';
 import geosentry from '../assets/stops/geosentry.png';
 
 interface Props { lang: Lang; d: CollectionEntry<'site'>['data'] }
@@ -20,7 +20,7 @@ const cases = Object.fromEntries(d.cases.map((c) => [c.id, c]));
 <nav class="index" id="work" aria-label={t.index}>
   <ul>
     {featured[lang].map((s) => (
-      <li><a href={`#${s.anchor}`}><Image src={images[s.key]} alt="" width={240} height={135} format="avif" /><span>{s.name}</span></a></li>
+      <li><a href={`#${s.anchor}`}><Image src={images[s.key]} alt="" width={240} height={135} widths={[240, 360, 480]} sizes="(max-aspect-ratio: 1/1) 31vw, 19vw" format="avif" quality={80} /><span>{s.name}</span></a></li>
     ))}
   </ul>
   <p>{proof[lang]}</p>
@@ -33,7 +33,7 @@ const cases = Object.fromEntries(d.cases.map((c) => [c.id, c]));
   return (
     <section class="stop" id={s.anchor} aria-labelledby={`${s.anchor}-h`} style={`--pos:${s.pos}`}>
       <div class="art">
-        <Picture src={images[s.key]} alt={s.alt} formats={['avif']} fallbackFormat="webp" widths={[640, 960, 1440, 1920].filter((w) => w <= images[s.key].width)} sizes="(max-aspect-ratio: 1/1) 180vw, 100vw" loading="lazy" />
+        <Picture src={images[s.key]} alt={s.alt} formats={['avif']} fallbackFormat="webp" quality={80} widths={[640, 960, 1280, 1920, 2560].filter((w) => w <= images[s.key].width)} sizes="(max-aspect-ratio: 1/1) max(100vw, min(75vh, 178vw)), (max-width: 899px) max(100vw, min(75vh, 178vw)), max(100vw, 178vh, 1103px)" loading="lazy" />
       </div>
       <p class="sr">{s.alt}</p>
       <div class="say">

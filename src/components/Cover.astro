@@ -4,10 +4,10 @@ import { getImage } from 'astro:assets';
 import Signals from './Signals.astro';
 import pins from '../content/pins.json';
 import { live } from '../content/live';
-import real from '../assets/cover/real.png';
-import soft from '../assets/cover/soft.png';
-import tallReal from '../assets/cover/tall-real.png';
-import tallSoft from '../assets/cover/tall-soft.png';
+import real from '../assets/cover/real.webp';
+import soft from '../assets/cover/soft.webp';
+import tallReal from '../assets/cover/tall-real.webp';
+import tallSoft from '../assets/cover/tall-soft.webp';
 import { ui, type Lang } from '../lib/ui';
 import { MAIL } from '../lib/const';
 
@@ -17,25 +17,26 @@ const t = ui[lang];
 const l = live[lang];
 // Never ask the browser for a loop that has not been rendered.
 const loop = (name: string) => (existsSync(`public/media/${name}.webm`) ? `/media/${name}` : undefined);
-const pic = async (src: ImageMetadata, widths: number[]) =>
-  getImage({ src, widths, format: 'avif', quality: 60, width: widths.at(-1) });
+// The phone framing is the first thing a phone paints, so it is squeezed harder than the rest.
+const pic = async (src: ImageMetadata, widths: number[], quality = 80) =>
+  getImage({ src, widths, format: 'avif', quality, width: widths.includes(1920) ? 1920 : widths.at(-1) });
 const [wide, wideSoft, tall, tallS] = await Promise.all([
-  pic(real, [960, 1440, 1920]), pic(soft, [960, 1440, 1920]), pic(tallReal, [480, 780, 1170]), pic(tallSoft, [480, 780, 1170]),
+  pic(real, [1280, 1920, 2560]), pic(soft, [1280, 1920, 2560]), pic(tallReal, [480, 780, 1170], 64), pic(tallSoft, [480, 780, 1170], 64),
 ]);
 ---
 <section class="cover" aria-labelledby="h1">
   <div class="media">
     <div class="layer">
       <picture>
-        <source media="(max-aspect-ratio: 1/1)" srcset={tall.srcSet.attribute} sizes="100vw" />
-        <img src={wide.src} srcset={wide.srcSet.attribute} sizes="100vw" width="1920" height="1080" alt={t.coverAlt} fetchpriority="high" />
+        <source media="(max-aspect-ratio: 1/1)" srcset={tall.srcSet.attribute} sizes="max(100vw, 47vh)" />
+        <img src={wide.src} srcset={wide.srcSet.attribute} sizes="max(100vw, 178vh, 996px)" width="1920" height="1080" alt={t.coverAlt} fetchpriority="high" />
       </picture>
       {loop('cover-real') && <video data-src={loop('cover-real')} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>}
     </div>
     <div class="layer soft">
       <picture>
-        <source media="(max-aspect-ratio: 1/1)" srcset={tallS.srcSet.attribute} sizes="100vw" />
-        <img src={wideSoft.src} srcset={wideSoft.srcSet.attribute} sizes="100vw" width="1920" height="1080" alt={t.softAlt} />
+        <source media="(max-aspect-ratio: 1/1)" srcset={tallS.srcSet.attribute} sizes="max(100vw, 47vh)" />
+        <img src={wideSoft.src} srcset={wideSoft.srcSet.attribute} sizes="max(100vw, 178vh, 996px)" width="1920" height="1080" alt={t.softAlt} />
       </picture>
       {loop('cover-soft') && <video data-src={loop('cover-soft')} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>}
     </div>
